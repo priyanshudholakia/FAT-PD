@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import flightRoutes from "./routes/flights.js";
+import authRoutes from "./routes/auth.js";
+import supportRoutes from "./routes/support.js";
 
 const app = express();
 
@@ -23,6 +25,8 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/flights", flightRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/support", supportRoutes);
 
 // Fallback Error Handler
 app.use((err, req, res, next) => {

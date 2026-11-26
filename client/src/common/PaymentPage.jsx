@@ -380,7 +380,7 @@ export default function PaymentPage() {
     const statePassengers = location.state?.passengers;
     const contact = location.state?.contact || {};
     const contactNo = (contact.mobile || "9876543210").replace(/\D/g, "") || "9876543210";
-    const email = contact.email || location.state?.email || "user@flyanytrip.com";
+    const email = contact.email || location.state?.email || "flyanytrip@gmail.com";
 
     // Nationality/City/AddressLine1 collected once in BookingInfo's shared
     // "Address & Nationality" block and applied to every passenger — see
@@ -471,7 +471,7 @@ export default function PaymentPage() {
       const isLCC = flight.rawOption?.IsLCC !== false;
       const isDomesticFlight = flight.rawOption?.IsDomestic !== false; // Adivaha flag when present, default true (INR routes)
 
-      const userEmail = location.state?.contact?.email || location.state?.email || "user@flyanytrip.com";
+      const userEmail = location.state?.contact?.email || location.state?.email || "flyanytrip@gmail.com";
 
       const bookingPayload = {
         ResultIndex: resultIndex,
@@ -819,9 +819,11 @@ export default function PaymentPage() {
             await processBookingAfterPayment(response.razorpay_payment_id);
           },
           prefill: {
-            name: "Rahul Sharma",
-            email: location.state?.email || "user@flyanytrip.com",
-            contact: "9876543210"
+            name: (contact.firstName || statePassengers?.[0]?.firstName)
+              ? `${contact.firstName || statePassengers?.[0]?.firstName} ${contact.lastName || statePassengers?.[0]?.lastName || ""}`.trim()
+              : "Traveler",
+            email: email,
+            contact: contactNo
           },
           theme: {
             color: "#FF2D1A"

@@ -58,18 +58,18 @@ export default function PopularRoutes() {
   ];
 
   return (
-    <section className="bg-white py-14 font-sans">
-      <div className="max-w-[1440px] mx-auto px-6">
+    <section className="bg-white py-8 sm:py-14 font-sans">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
 
         {/* Header Block */}
-        <div className="flex justify-between items-end mb-8">
+        <div className="flex justify-between items-end mb-5 sm:mb-8">
           <div className="text-left">
-            <h2 className="text-[32px] font-bold font-satoshi text-[#1A1A1A] tracking-tight">Popular Flight Routes</h2>
-            <p className="text-[#6B6B6B] text-[16px] font-medium font-quicksand mt-1">Best fares across 500+ airlines</p>
+            <h2 className="text-xl sm:text-[32px] font-bold font-satoshi text-[#1A1A1A] tracking-tight">Popular Flight Routes</h2>
+            <p className="text-[#6B6B6B] text-xs sm:text-[16px] font-medium font-quicksand mt-0.5 sm:mt-1">Best fares across 500+ airlines</p>
           </div>
-          <Link to="/flights" className="text-[#6B6B6B] hover:text-[#FF2D1A] text-[14px] font-semibold font-quicksand transition-colors flex items-center space-x-1">
-            <span>View All Routes</span>
-            <ChevronRight className="w-4 h-4" />
+          <Link to="/flights" className="text-[#6B6B6B] hover:text-[#FF2D1A] text-xs sm:text-[14px] font-semibold font-quicksand transition-colors flex items-center space-x-1 shrink-0 ml-2">
+            <span>View All</span>
+            <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </Link>
         </div>
 

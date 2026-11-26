@@ -109,11 +109,11 @@ export default function Footer() {
               <span className="absolute bottom-0 left-0 w-8 h-[2px] bg-[#FF2D1A]"></span>
             </h4>
             <ul className="space-y-3 text-[16px] font-normal font-inter text-[#949494]">
-              <li><Link to="/coming-soon?feature=Help%20Center" className="hover:text-white transition-colors">Help Center</Link></li>
-              <li><Link to="/coming-soon?feature=Contact%20Us" className="hover:text-white transition-colors">Contact Us</Link></li>
-              <li><Link to="/coming-soon?feature=Refund%20Policy" className="hover:text-white transition-colors">Refund Policy</Link></li>
-              <li><Link to="/coming-soon?feature=Cancel%20Booking" className="hover:text-white transition-colors">Cancel Booking</Link></li>
-              <li><Link to="/coming-soon?feature=PNR%20Status" className="hover:text-white transition-colors">PNR Status</Link></li>
+              <li><Link to="/support" className="hover:text-white transition-colors">Help Center</Link></li>
+              <li><Link to="/support" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link to="/support" className="hover:text-white transition-colors">Refund Policy</Link></li>
+              <li><Link to="/my-bookings" className="hover:text-white transition-colors">Cancel Booking</Link></li>
+              <li><Link to="/my-bookings" className="hover:text-white transition-colors">PNR Status</Link></li>
             </ul>
           </div>
 

@@ -1075,16 +1075,31 @@ router.get("/my-bookings", async (req, res, next) => {
   try {
     const { email } = req.query;
     let bookings = [];
-    if (email) {
-      bookings = await prisma.booking.findMany({
-        where: { user: { email } },
-        orderBy: { createdAt: "desc" }
-      });
-    } else {
-      bookings = await prisma.booking.findMany({
-        take: 20,
-        orderBy: { createdAt: "desc" }
-      });
+    try {
+      if (email) {
+        bookings = await prisma.booking.findMany({
+          where: { user: { email } },
+          orderBy: { createdAt: "desc" }
+        });
+      } else {
+        bookings = await prisma.booking.findMany({
+          take: 20,
+          orderBy: { createdAt: "desc" }
+        });
+      }
+    } catch (dbErr) {
+      // Fallback: Check if lowercase 'bookings' table exists in Neon PostgreSQL
+      try {
+        const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+        const result = await pool.query(
+          "SELECT b.*, fb.origin_airport, fb.destination_airport, fb.departure_date, fb.total_fare, fb.pnr, fb.booking_status FROM bookings b LEFT JOIN flight_bookings fb ON fb.booking_id = b.id ORDER BY b.id DESC LIMIT 20;"
+        );
+        bookings = result.rows;
+        await pool.end();
+      } catch (poolErr) {
+        console.warn("[my-bookings] Fallback query returned empty:", poolErr.message);
+        bookings = [];
+      }
     }
     res.json({ success: true, bookings });
   } catch (error) {

@@ -278,8 +278,9 @@ export default function HeroSection() {
 
   // DISABLED: fetchCalendarFareOfTheDay to reduce API usage and prevent 429 errors
   // This was making additional API calls for single-day updates which were causing rate limiting
+  const fetchCalendarFareOfTheDay = () => {};
   /*
-  const fetchCalendarFareOfTheDay = async (dateStr, direction = "departure") => {
+  const fetchCalendarFareOfTheDayOriginal = async (dateStr, direction = "departure") => {
     if (!selectedFrom?.code || !selectedTo?.code || !dateStr) return;
     try {
       const fromCode = direction === "departure" ? selectedFrom.code : selectedTo.code;
@@ -620,19 +621,19 @@ export default function HeroSection() {
       </div>
 
       {/* 2. Main content overlays */}
-      <div className="max-w-[1440px] mx-auto px-6 py-16 w-full relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-12 lg:py-16 w-full relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
         {/* Left Column Text details */}
-        <div className="lg:col-span-6 space-y-5 text-left">
-          <h1 className="text-4xl md:text-5xl font-bold font-satoshi text-black leading-tight tracking-tight">
+        <div className="lg:col-span-6 space-y-3 sm:space-y-5 text-left">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold font-satoshi text-black leading-tight tracking-tight">
             Your Journey Begins <span className="text-[#FF2D1A]">Here</span>
           </h1>
-          <p className="text-gray-900 font-medium font-quicksand text-xs md:text-[15px] tracking-wide">
+          <p className="text-gray-900 font-medium font-quicksand text-xs sm:text-[15px] tracking-wide">
             Flights &middot; Hotels &middot; Trains &middot; Tour Packages &middot; Holiday Deals &mdash; all in one place
           </p>
 
           {/* Core Search Console Widget Card */}
-          <div className="bg-white/95 backdrop-blur-xs text-gray-900 rounded-2xl shadow-2xl p-6 max-w-xl border border-gray-200/50">
+          <div className="bg-white/95 backdrop-blur-xs text-gray-900 rounded-2xl shadow-xl sm:shadow-2xl p-4 sm:p-6 max-w-xl border border-gray-200/60">
 
             {/* Search tabs selection header */}
             <div className="flex space-x-8 border-b border-gray-200 pb-1.5 mb-5 font-poppins relative">
@@ -722,7 +723,7 @@ export default function HeroSection() {
                     )}
 
                     {isFromOpen && (
-                      <div className="absolute left-0 top-[calc(100%+1px)] bg-white rounded-xl shadow-2xl z-50 border border-[#EAEAEA] overflow-hidden animate-fade-in w-[320px] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
+                      <div className="absolute left-0 top-[calc(100%+1px)] bg-white rounded-xl shadow-2xl z-50 border border-[#EAEAEA] overflow-hidden animate-fade-in w-[calc(100vw-48px)] sm:w-[320px] max-w-[340px]" onClick={(e) => e.stopPropagation()}>
                         <div className="max-h-60 overflow-y-auto">
                           {mergedFrom.length === 0 && !isSearchingFrom ? (
                             <div className="px-4 py-3 text-xs text-gray-400 font-medium select-none">No airports found</div>
@@ -804,7 +805,7 @@ export default function HeroSection() {
                     )}
 
                     {isToOpen && (
-                      <div className="absolute right-0 top-[calc(100%+1px)] bg-white rounded-xl shadow-2xl z-50 border border-[#EAEAEA] overflow-hidden animate-fade-in w-[320px] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
+                      <div className="absolute right-0 top-[calc(100%+1px)] bg-white rounded-xl shadow-2xl z-50 border border-[#EAEAEA] overflow-hidden animate-fade-in w-[calc(100vw-48px)] sm:w-[320px] max-w-[340px]" onClick={(e) => e.stopPropagation()}>
                         <div className="max-h-60 overflow-y-auto">
                           {mergedTo.length === 0 && !isSearchingTo ? (
                             <div className="px-4 py-3 text-xs text-gray-400 font-medium select-none">No airports found</div>
@@ -911,7 +912,7 @@ export default function HeroSection() {
                     </div>
                   </div>                  {/* Custom Large Fare Calendar Overlay (Single Month) */}
                   {isCalendarOpen && (
-                    <div className={`absolute top-full bg-white rounded-2xl shadow-2xl z-50 p-4 font-poppins w-[390px] select-none border border-[#EAEAEA] ${isCalendarOpen === "return" ? "right-0" : "left-0"}`}>
+                    <div className={`absolute top-full bg-white rounded-2xl shadow-2xl z-50 p-3 sm:p-4 font-poppins w-[calc(100vw-48px)] sm:w-[390px] max-w-[390px] select-none border border-[#EAEAEA] ${isCalendarOpen === "return" ? "right-0" : "left-0"}`}>
 
                       {/* Calendar Header Nav */}
                       <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-gray-100">
@@ -973,7 +974,7 @@ export default function HeroSection() {
                 </div>
 
                 {/* Travelers Details & CTA */}
-                <div className="grid grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
                   {/* Travelers & Class Selector */}
                   <div
                     ref={travelerRef}
@@ -1087,13 +1088,13 @@ export default function HeroSection() {
                     <button
                       onClick={handleSearch}
                       disabled={selectedFrom?.code === selectedTo?.code}
-                      className={`font-poppins font-semibold text-[15px] rounded-xl shadow-md transition-colors flex items-center justify-center space-x-2.5 w-full h-full min-h-[72px] ${selectedFrom?.code === selectedTo?.code
+                      className={`font-poppins font-semibold text-[15px] rounded-xl shadow-md transition-colors flex items-center justify-center space-x-2.5 w-full h-full min-h-[52px] sm:min-h-[72px] ${selectedFrom?.code === selectedTo?.code
                         ? "bg-gray-300 text-gray-500 pointer-events-none shadow-none"
                         : "bg-[#FF2D1A] hover:bg-red-700 text-white hover:shadow-red-500/10 active:scale-95 cursor-pointer"
                         }`}
                     >
                       <img src="/assets/home/hero/icons/search.svg" alt="Search" className="w-5 h-5 brightness-0 invert" />
-                      <span>Search</span>
+                      <span>Search Flights</span>
                     </button>
                   </span>
                 </div>
@@ -1164,7 +1165,7 @@ export default function HeroSection() {
                   </div>
 
                   <button
-                    onClick={() => navigate("/coming-soon?feature=Hotels")}
+                    onClick={() => navigate("/hotels")}
                     className="font-poppins font-semibold text-[15px] rounded-xl shadow-md transition-colors flex items-center justify-center space-x-2.5 w-full cursor-pointer h-full min-h-[72px] bg-[#FF2D1A] hover:bg-red-700 text-white hover:shadow-red-500/10 active:scale-95"
                   >
                     <img src="/assets/home/hero/icons/search.svg" alt="Search" className="w-5 h-5 brightness-0 invert" />

@@ -10,18 +10,18 @@ import { Plane, Hotel, Compass, Ticket, FileText, Menu, Bell } from "lucide-reac
 
 export default function AppDownloadBanner() {
   return (
-    <section className="bg-white py-16 font-sans">
-      <div className="max-w-[1440px] mx-auto px-6">
+    <section className="bg-white py-8 sm:py-16 font-sans">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
 
         {/* Slim Card Container with Grey outline & overflow-hidden */}
-        <div className="bg-white border border-gray-200 rounded-3xl p-8 pl-12 flex flex-col md:flex-row items-center justify-between max-w-[1011px] mx-auto relative overflow-hidden h-[240px] shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 sm:pl-12 flex flex-col md:flex-row items-center justify-between max-w-[1011px] mx-auto relative overflow-hidden h-auto md:h-[240px] shadow-sm">
 
           {/* Left Text Block */}
-          <div className="space-y-3.5 max-w-[597px] z-10 text-left">
-            <h2 className="text-[34px] font-bold font-satoshi text-[#1A1A1A] tracking-tight leading-tight">
+          <div className="space-y-2.5 sm:space-y-3.5 max-w-[597px] z-10 text-left">
+            <h2 className="text-xl sm:text-[28px] md:text-[34px] font-bold font-satoshi text-[#1A1A1A] tracking-tight leading-tight">
               Plan Better, Travel Smarter
             </h2>
-            <p className="font-inter text-[20px] font-normal text-[#272727] leading-normal max-w-[520px]">
+            <p className="font-inter text-xs sm:text-base md:text-[18px] font-normal text-[#272727] leading-normal max-w-[520px]">
               Download the FlyAnyTrip app for exclusive app-only deals, 1-tap bookings, and offline access to all your tickets.
             </p>
             {/* App Store & Google Play Badges */}

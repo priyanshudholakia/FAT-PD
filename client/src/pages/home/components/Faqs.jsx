@@ -31,11 +31,11 @@ export default function Faqs() {
   ];
 
   return (
-    <section className="bg-white py-16 font-sans">
-      <div className="max-w-4xl mx-auto px-6">
+    <section className="bg-white py-8 sm:py-16 font-sans">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
 
         {/* Title */}
-        <h2 className="text-[34px] font-bold font-satoshi text-[#1A1A1A] tracking-tight text-center mb-8">
+        <h2 className="text-xl sm:text-[34px] font-bold font-satoshi text-[#1A1A1A] tracking-tight text-center mb-5 sm:mb-8">
           Frequently Asked Questions
         </h2>
 

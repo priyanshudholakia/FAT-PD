@@ -64,17 +64,17 @@ export default function HotelDeals() {
   ];
 
   return (
-    <section className="max-w-[1440px] mx-auto px-6 py-16 font-sans">
+    <section className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-16 font-sans">
 
       {/* Header Block */}
-      <div className="flex justify-between items-end mb-8">
+      <div className="flex justify-between items-end mb-5 sm:mb-8">
         <div className="text-left">
-          <h2 className="text-[32px] font-bold font-satoshi text-[#1A1A1A] tracking-tight">Top Hotel Deals</h2>
-          <p className="text-[#6B6B6B] text-[16px] font-medium font-quicksand mt-1">Best rates at 50,000+ properties across India</p>
+          <h2 className="text-xl sm:text-[32px] font-bold font-satoshi text-[#1A1A1A] tracking-tight">Top Hotel Deals</h2>
+          <p className="text-[#6B6B6B] text-xs sm:text-[16px] font-medium font-quicksand mt-0.5 sm:mt-1">Best rates at 50,000+ properties across India</p>
         </div>
-        <Link to="/hotels" className="text-[#6B6B6B] hover:text-[#FF2D1A] text-[14px] font-semibold font-quicksand transition-colors flex items-center space-x-1">
-          <span>View All Hotels</span>
-          <ChevronRight className="w-4 h-4" />
+        <Link to="/hotels" className="text-[#6B6B6B] hover:text-[#FF2D1A] text-xs sm:text-[14px] font-semibold font-quicksand transition-colors flex items-center space-x-1 shrink-0 ml-2">
+          <span>View All</span>
+          <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </Link>
       </div>
 

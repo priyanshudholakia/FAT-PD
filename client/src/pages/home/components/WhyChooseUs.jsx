@@ -42,12 +42,12 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="bg-white py-14 font-sans">
-      <div className="max-w-[1440px] mx-auto px-6">
+    <section className="bg-white py-8 sm:py-14 font-sans">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
 
         {/* Header Block */}
-        <div className="text-left mb-8">
-          <h2 className="text-[32px] font-bold font-satoshi text-[#1A1A1A] tracking-tight">Why Choose FlyAnyTrip?</h2>
+        <div className="text-left mb-5 sm:mb-8">
+          <h2 className="text-xl sm:text-[32px] font-bold font-satoshi text-[#1A1A1A] tracking-tight">Why Choose FlyAnyTrip?</h2>
         </div>
 
         {/* 4-Column Left-Aligned Cards Grid */}

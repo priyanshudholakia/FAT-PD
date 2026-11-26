@@ -5,13 +5,15 @@
  * ============================================================================
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, logout, openAuthModal } = useAuth();
 
   const isHome = location.pathname === "/";
 
@@ -27,26 +29,23 @@ export default function Navbar() {
   const handleTabClick = (e, tabId) => {
     e.preventDefault();
     if (isHome) {
-      // Scroll smoothly to top
       window.scrollTo({ top: 0, behavior: "smooth" });
-      // Dispatch event to update active tab in HeroSection
       window.dispatchEvent(new CustomEvent("setHeroTab", { detail: tabId }));
     } else {
-      // Navigate to home and pass target tab state
       navigate("/", { state: { heroTab: tabId } });
     }
   };
 
   return (
-    <div className="bg-white py-3.5 w-full font-quicksand">
-      <div className="max-w-[1440px] mx-auto px-6 flex items-center justify-between">
+    <div className="bg-white py-2.5 sm:py-3.5 w-full font-quicksand border-b border-gray-100 sm:border-none sticky top-0 z-40">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center justify-between">
 
         {/* Brand Logo */}
         <Link to="/" className="flex items-center group">
-          <img src="/assets/home/header/icons/logo.svg" alt="FlyAnyTrip" className="h-8 object-contain" />
+          <img src="/assets/home/header/icons/logo.svg" alt="FlyAnyTrip" className="h-7 sm:h-8 object-contain" />
         </Link>
 
-        {/* Navigation links & Separators */}
+        {/* Navigation links & Separators (Desktop) */}
         <nav className="hidden lg:flex items-center gap-1.5 text-[13.125px] font-semibold text-[#6B6B6B]">
 
           {/* Scroll-Linked Search Links */}
@@ -150,14 +149,59 @@ export default function Navbar() {
         </nav>
 
         {/* Action Controls */}
-        <div className="flex items-center space-x-3 text-[15.82px] font-satoshi">
-          <Link to="/register" className="bg-[#FF2D1A] hover:bg-red-700 text-white px-5 py-2 rounded-lg font-medium shadow-sm transition-all">
-            Sign Up Free
-          </Link>
-          <Link to="/login" className="border border-gray-300 hover:bg-gray-50 text-[#272727] px-4 py-2 rounded-lg font-normal flex items-center space-x-1.5 transition-all">
-            <img src="/assets/home/header/icons/login.svg" alt="Login" className="h-[16px] w-auto object-contain" />
-            <span>Login</span>
-          </Link>
+        <div className="flex items-center text-[15.82px] font-satoshi">
+          {user ? (
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-1.5 sm:gap-2 bg-gray-50 border border-gray-200 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg">
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FF2D1A]/10 text-[#FF2D1A] flex items-center justify-center font-bold text-xs">
+                  {user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                </div>
+                <span className="text-xs sm:text-sm font-semibold text-gray-800 max-w-[80px] sm:max-w-[120px] truncate">
+                  {user.name ? user.name.split(" ")[0] : "User"}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={logout}
+                className="text-xs text-red-500 hover:text-red-700 font-semibold border border-red-200 hover:bg-red-50 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-colors cursor-pointer bg-transparent"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <>
+              {/* Mobile View: Single Compact App-style Pill */}
+              <div className="sm:hidden flex items-center">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("login")}
+                  className="bg-[#FF2D1A] text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs active:scale-95 transition-all cursor-pointer border-none flex items-center gap-1"
+                >
+                  <img src="/assets/home/header/icons/login.svg" alt="" className="h-3.5 w-auto brightness-0 invert" />
+                  <span>Login / Register</span>
+                </button>
+              </div>
+
+              {/* Desktop View: Full Side-by-Side Buttons */}
+              <div className="hidden sm:flex items-center space-x-3">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("signup")}
+                  className="bg-[#FF2D1A] hover:bg-red-700 text-white px-5 py-2 rounded-lg font-medium shadow-sm transition-all cursor-pointer border-none"
+                >
+                  Sign Up Free
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("login")}
+                  className="border border-gray-300 hover:bg-gray-50 text-[#272727] px-4 py-2 rounded-lg font-normal flex items-center space-x-1.5 transition-all cursor-pointer bg-white"
+                >
+                  <img src="/assets/home/header/icons/login.svg" alt="Login" className="h-[16px] w-auto object-contain" />
+                  <span>Login</span>
+                </button>
+              </div>
+            </>
+          )}
         </div>
 
       </div>
